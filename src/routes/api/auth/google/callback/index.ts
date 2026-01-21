@@ -2,8 +2,8 @@
 import type { RequestHandler } from '@builder.io/qwik-city';
 import { createUser } from '~/lib/db';
 
-const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
-const GOOGLE_CLIENT_SECRET = import.meta.env.VITE_GOOGLE_CLIENT_SECRET || '';
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || import.meta.env.GOOGLE_CLIENT_ID;
+const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET || import.meta.env.GOOGLE_CLIENT_SECRET;
 const REDIRECT_URI = 'http://localhost:5173/api/auth/google/callback';
 
 export const onGet: RequestHandler = async ({ query, redirect }) => {
