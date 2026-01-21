@@ -1,7 +1,7 @@
 // Mobile Bottom Navigation - iOS/Android friendly navigation bar
 import { component$ } from '@builder.io/qwik';
 import { Link, useLocation } from '@builder.io/qwik-city';
-import { IconHome, IconCompass, IconSearch, IconUser, IconBookmark } from './Icons';
+import { IconHome, IconCompass, IconSearch, IconUser } from './Icons';
 
 export const MobileNav = component$(() => {
     const loc = useLocation();
@@ -26,8 +26,8 @@ export const MobileNav = component$(() => {
                         key={href}
                         href={href}
                         class={`flex flex-col items-center justify-center w-16 h-full transition-colors ${isActive(href)
-                                ? 'text-accent'
-                                : 'text-text-muted hover:text-text'
+                            ? 'text-accent'
+                            : 'text-text-muted hover:text-text'
                             }`}
                     >
                         <Icon class="w-5 h-5" />

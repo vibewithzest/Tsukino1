@@ -1,15 +1,15 @@
 // Reader Settings Component - Customization panel for reading experience
-import { component$, useSignal, useVisibleTask$, $ } from '@builder.io/qwik';
+import { component$, useSignal, useVisibleTask$, $, type PropFunction } from '@builder.io/qwik';
 import { getPreferences, updatePreferences, type UserPreferences } from '~/lib/user';
-import { IconChevronDown } from './Icons';
 
 interface ReaderSettingsProps {
-    onClose$?: () => void;
+    onClose$?: PropFunction<() => void>;
 }
 
 export const ReaderSettings = component$<ReaderSettingsProps>(({ onClose$ }) => {
     const prefs = useSignal<UserPreferences | null>(null);
 
+    // eslint-disable-next-line qwik/no-use-visible-task
     useVisibleTask$(() => {
         prefs.value = getPreferences();
     });
@@ -49,8 +49,8 @@ export const ReaderSettings = component$<ReaderSettingsProps>(({ onClose$ }) => 
                                 <button
                                     key={opt.value}
                                     class={`px-3 py-2 text-sm rounded-lg transition-colors ${prefs.value?.readingDirection === opt.value
-                                            ? 'bg-accent text-white'
-                                            : 'bg-bg-elevated text-text-muted hover:text-text'
+                                        ? 'bg-accent text-white'
+                                        : 'bg-bg-elevated text-text-muted hover:text-text'
                                         }`}
                                     onClick$={() => updatePref('readingDirection', opt.value as any)}
                                 >
@@ -72,8 +72,8 @@ export const ReaderSettings = component$<ReaderSettingsProps>(({ onClose$ }) => 
                                 <button
                                     key={opt.value}
                                     class={`px-3 py-2 text-sm rounded-lg transition-colors ${prefs.value?.pageFit === opt.value
-                                            ? 'bg-accent text-white'
-                                            : 'bg-bg-elevated text-text-muted hover:text-text'
+                                        ? 'bg-accent text-white'
+                                        : 'bg-bg-elevated text-text-muted hover:text-text'
                                         }`}
                                     onClick$={() => updatePref('pageFit', opt.value as any)}
                                 >
@@ -96,8 +96,8 @@ export const ReaderSettings = component$<ReaderSettingsProps>(({ onClose$ }) => 
                                 <button
                                     key={opt.value}
                                     class={`px-2 py-2 text-sm rounded-lg transition-colors ${prefs.value?.imageQuality === opt.value
-                                            ? 'bg-accent text-white'
-                                            : 'bg-bg-elevated text-text-muted hover:text-text'
+                                        ? 'bg-accent text-white'
+                                        : 'bg-bg-elevated text-text-muted hover:text-text'
                                         }`}
                                     onClick$={() => updatePref('imageQuality', opt.value as any)}
                                 >
@@ -115,8 +115,8 @@ export const ReaderSettings = component$<ReaderSettingsProps>(({ onClose$ }) => 
                                 <button
                                     key={color}
                                     class={`w-10 h-10 rounded-lg border-2 transition-all ${prefs.value?.backgroundColor === color
-                                            ? 'border-accent scale-110'
-                                            : 'border-border hover:border-text-muted'
+                                        ? 'border-accent scale-110'
+                                        : 'border-border hover:border-text-muted'
                                         }`}
                                     style={{ backgroundColor: color }}
                                     onClick$={() => updatePref('backgroundColor', color)}

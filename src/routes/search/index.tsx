@@ -1,10 +1,9 @@
-// Search Page - Advanced search with filters
 import { component$, useSignal, $ } from '@builder.io/qwik';
 import { routeLoader$, useLocation, useNavigate } from '@builder.io/qwik-city';
 import { MangaGrid } from '~/components/MangaGrid';
 import * as aggregator from '~/lib/api/aggregator';
-import type { SearchResult } from '~/lib/types';
 import { IconSearch, IconTrendingUp, IconClock, IconLoader, IconFilter } from '~/components/Icons';
+
 
 // Genres list
 const GENRES = [
@@ -215,7 +214,7 @@ export default component$(() => {
                                 >
                                     <option value="">Any</option>
                                     {years.map((year) => (
-                                        <option key={year.toString()} value={year.toString()}>{year}</option>
+                                        <option key={String(year)} value={String(year)}>{String(year)}</option>
                                     ))}
                                 </select>
                             </div>

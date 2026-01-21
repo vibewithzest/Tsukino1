@@ -1,8 +1,7 @@
 // Browse Page - Advanced filtering with grid/list views
-import { component$, useSignal, useTask$, $ } from '@builder.io/qwik';
+import { component$, useSignal, $ } from '@builder.io/qwik';
 import { routeLoader$, useLocation, useNavigate } from '@builder.io/qwik-city';
 import * as aggregator from '~/lib/api/aggregator';
-import type { SearchResult } from '~/lib/types';
 import { BrowseCard } from '~/components/BrowseCard';
 import { IconSearch, IconX, IconList, IconGrid, IconChevronLeft, IconChevronRight } from '~/components/Icons';
 
@@ -173,8 +172,8 @@ export default component$(() => {
                                 <button
                                     key={opt.value}
                                     class={`px-3 py-1.5 rounded-full text-sm transition-colors ${data.value.sort === opt.value
-                                            ? 'bg-accent text-white'
-                                            : 'bg-bg-elevated text-text-muted hover:text-text'
+                                        ? 'bg-accent text-white'
+                                        : 'bg-bg-elevated text-text-muted hover:text-text'
                                         }`}
                                     onClick$={() => updateSort(opt.value)}
                                 >
@@ -286,8 +285,8 @@ export default component$(() => {
                             <button
                                 key={pageNum}
                                 class={`w-10 h-10 rounded-lg font-medium transition-colors ${pageNum === data.value.page
-                                        ? 'bg-accent text-white'
-                                        : 'bg-bg-elevated text-text-muted hover:text-text'
+                                    ? 'bg-accent text-white'
+                                    : 'bg-bg-elevated text-text-muted hover:text-text'
                                     }`}
                                 onClick$={() => goToPage(pageNum)}
                             >

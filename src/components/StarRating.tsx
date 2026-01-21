@@ -1,12 +1,12 @@
 // Star Rating Component for Reviews
-import { component$, useSignal } from '@builder.io/qwik';
+import { component$, useSignal, type PropFunction } from '@builder.io/qwik';
 
 interface StarRatingProps {
     rating: number;
     maxStars?: number;
     size?: 'sm' | 'md' | 'lg';
     interactive?: boolean;
-    onChange$?: (rating: number) => void;
+    onChange$?: PropFunction<(rating: number) => void>;
 }
 
 export const StarRating = component$<StarRatingProps>((props) => {
@@ -35,7 +35,11 @@ export const StarRating = component$<StarRatingProps>((props) => {
                         disabled={!interactive}
                         onMouseEnter$={() => interactive && (hoveredStar.value = starValue)}
                         onMouseLeave$={() => interactive && (hoveredStar.value = 0)}
-                        onClick$={() => interactive && onChange$?.(starValue)}
+                        onClick$={async () => {
+                            if (interactive && onChange$) {
+                                await onChange$(starValue);
+                            }
+                        }}
                     >
                         <svg
                             class={`${sizeClasses[size]} ${isFilled ? 'text-yellow-400' : 'text-text-muted/30'}`}

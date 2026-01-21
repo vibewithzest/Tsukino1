@@ -3,7 +3,7 @@ import { component$, Resource, Slot, useSignal, $ } from '@builder.io/qwik';
 import { routeLoader$, Link } from '@builder.io/qwik-city';
 import * as aggregator from '~/lib/api/aggregator';
 import type { Manga, Chapter } from '~/lib/types';
-import { IconBook, IconStar, IconUsers, IconEye, IconClock, IconChevronLeft, IconChevronDown, IconBookmark, IconPlay, IconUser, IconLink, IconSearch } from '~/components/Icons';
+import { IconBook, IconStar, IconUsers, IconEye, IconClock, IconChevronLeft, IconBookmark, IconPlay, IconUser, IconLink, IconSearch } from '~/components/Icons';
 import { Comments } from '~/components/Comments';
 import { Recommendations } from '~/components/Recommendations';
 

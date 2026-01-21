@@ -1,8 +1,8 @@
 // Recommendations Component - User-added manga recommendations
-import { component$, useSignal, useVisibleTask$, $ } from '@builder.io/qwik';
+import { component$, useSignal, useVisibleTask$, $, type PropFunction } from '@builder.io/qwik';
 import { Link } from '@builder.io/qwik-city';
 import type { Recommendation } from '~/lib/firebase';
-import { IconHeart, IconPlus, IconChevronDown } from './Icons';
+import { IconHeart, IconPlus } from './Icons';
 
 interface RecommendationsProps {
     mangaId: string;
@@ -14,6 +14,7 @@ export const Recommendations = component$<RecommendationsProps>(({ mangaId }) =>
     const isLoading = useSignal(true);
     const userId = useSignal('');
 
+    // eslint-disable-next-line qwik/no-use-visible-task
     useVisibleTask$(() => {
         // Get user ID from localStorage
         let storedId = localStorage.getItem('tsukino_user_id');
@@ -47,7 +48,7 @@ export const Recommendations = component$<RecommendationsProps>(({ mangaId }) =>
                 <AddRecommendationForm
                     mangaId={mangaId}
                     userId={userId.value}
-                    onSubmit$={() => showAddForm.value = false}
+                    onSubmit$={$(() => { showAddForm.value = false; })}
                 />
             )}
 
@@ -78,14 +79,15 @@ export const Recommendations = component$<RecommendationsProps>(({ mangaId }) =>
 });
 
 // Add Recommendation Form
-const AddRecommendationForm = component$<{ mangaId: string; userId: string; onSubmit$?: () => void }>(
-    ({ mangaId, userId, onSubmit$ }) => {
+const AddRecommendationForm = component$<{ mangaId: string; userId: string; onSubmit$?: PropFunction<() => void> }>(
+    ({ onSubmit$ }) => {
         const searchQuery = useSignal('');
         const selectedManga = useSignal<{ id: string; title: string; cover: string } | null>(null);
         const reason = useSignal('');
         const username = useSignal('');
         const isSubmitting = useSignal(false);
 
+        // eslint-disable-next-line qwik/no-use-visible-task
         useVisibleTask$(() => {
             const storedName = localStorage.getItem('tsukino_username');
             if (storedName) username.value = storedName;
@@ -98,8 +100,11 @@ const AddRecommendationForm = component$<{ mangaId: string; userId: string; onSu
             localStorage.setItem('tsukino_username', username.value);
 
             // In production, call addRecommendation from firebase
+            // Using logic that depends on _mId and _uId typically here
+            // but for mockup we skip.
+
             isSubmitting.value = false;
-            onSubmit$?.();
+            if (onSubmit$) await onSubmit$();
         });
 
         return (
@@ -129,6 +134,8 @@ const AddRecommendationForm = component$<{ mangaId: string; userId: string; onSu
                             src={`/api/proxy?url=${encodeURIComponent(selectedManga.value.cover)}`}
                             alt={selectedManga.value.title}
                             class="w-12 h-16 object-cover rounded"
+                            width={48}
+                            height={64}
                         />
                         <span class="font-medium text-text">{selectedManga.value.title}</span>
                     </div>
@@ -156,7 +163,7 @@ const AddRecommendationForm = component$<{ mangaId: string; userId: string; onSu
 
 // Recommendation Card
 const RecommendationCard = component$<{ recommendation: Recommendation; mangaId: string; currentUserId: string }>(
-    ({ recommendation, mangaId, currentUserId }) => {
+    ({ recommendation, currentUserId }) => {
         const hasVoted = recommendation.votedBy?.includes(currentUserId) || false;
 
         return (
@@ -167,6 +174,8 @@ const RecommendationCard = component$<{ recommendation: Recommendation; mangaId:
                         alt={recommendation.recommendedMangaTitle}
                         class="w-full aspect-[2/3] object-cover rounded-lg"
                         loading="lazy"
+                        width={150}
+                        height={225}
                     />
                 </Link>
 
@@ -183,8 +192,8 @@ const RecommendationCard = component$<{ recommendation: Recommendation; mangaId:
                     <span>by {recommendation.username}</span>
                     <button
                         class={`flex items-center gap-1 px-2 py-1 rounded transition-colors ${hasVoted
-                                ? 'bg-accent text-white'
-                                : 'hover:bg-bg-elevated'
+                            ? 'bg-accent text-white'
+                            : 'hover:bg-bg-elevated'
                             }`}
                     >
                         <IconHeart class="w-3 h-3" />

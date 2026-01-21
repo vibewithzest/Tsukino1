@@ -2,7 +2,7 @@
 import { component$ } from '@builder.io/qwik';
 import { Link } from '@builder.io/qwik-city';
 import type { SearchResult } from '~/lib/types';
-import { IconStar, IconUsers, IconBook, IconPlus } from './Icons';
+import { IconStar, IconUsers, IconPlus } from './Icons';
 
 interface BrowseCardProps {
     manga: SearchResult;
@@ -144,4 +144,3 @@ export const BrowseCard = component$<BrowseCardProps>(({ manga, view, rank }) =>
 });
 
 export default BrowseCard;
-

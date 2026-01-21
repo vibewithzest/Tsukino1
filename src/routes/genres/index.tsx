@@ -34,7 +34,7 @@ export default component$(() => {
         ['Action', 'Adventure', 'Romance', 'Fantasy', 'Comedy', 'Drama', 'Horror', 'Mystery', 'Sci-Fi', 'Supernatural', 'Martial Arts', 'Slice of Life'].includes(g.name)
     );
 
-    const otherGenres = GENRES.filter(g => !popularGenres.includes(g));
+
 
     return (
         <div class="container-page py-6">

@@ -20,7 +20,7 @@ export const onGet: RequestHandler = async ({ json, params }) => {
                 images
             }
         });
-    } catch (error) {
+    } catch {
         json(500, { success: false, error: 'Failed to fetch chapter images' });
     }
 };

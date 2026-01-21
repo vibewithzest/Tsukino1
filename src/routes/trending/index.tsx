@@ -2,7 +2,7 @@
 import { component$, useSignal } from '@builder.io/qwik';
 import { routeLoader$ } from '@builder.io/qwik-city';
 import * as aggregator from '~/lib/api/aggregator';
-import type { SearchResult } from '~/lib/types';
+// import type { SearchResult } from '~/lib/types'; // Unused
 import { BrowseCard } from '~/components/BrowseCard';
 import { IconTrendingUp } from '~/components/Icons';
 
@@ -54,8 +54,8 @@ export default component$(() => {
                     <button
                         key={tab.id}
                         class={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all ${activeTab.value === tab.id
-                                ? 'bg-accent text-white'
-                                : 'bg-bg-elevated text-text-muted hover:text-text'
+                            ? 'bg-accent text-white'
+                            : 'bg-bg-elevated text-text-muted hover:text-text'
                             }`}
                         onClick$={() => activeTab.value = tab.id as any}
                     >

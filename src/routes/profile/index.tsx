@@ -1,6 +1,6 @@
 // Profile Page - User data from Turso database with auth
 import { component$, useSignal, useVisibleTask$, $ } from '@builder.io/qwik';
-import { Link, routeLoader$ } from '@builder.io/qwik-city';
+import { Link } from '@builder.io/qwik-city';
 import { IconUser, IconClock, IconBookmark, IconTrash, IconEdit } from '~/components/Icons';
 import { getAuthState, saveAuthState, logout } from '~/lib/auth';
 

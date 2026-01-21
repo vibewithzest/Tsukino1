@@ -1,8 +1,8 @@
 // Public User Profile Page - View other users' profiles
-import { component$, Resource, useSignal, useVisibleTask$ } from '@builder.io/qwik';
+import { component$, Resource, useSignal, useVisibleTask$, $ } from '@builder.io/qwik';
 import { routeLoader$ } from '@builder.io/qwik-city';
 import { getUser, getReadingList, getFollowers, getFollowing } from '~/lib/db';
-import { IconUser, IconBook, IconUsers, IconStar } from '~/components/Icons';
+import { IconUser, IconBook, IconUsers } from '~/components/Icons';
 
 export const useUserData = routeLoader$(async ({ params }) => {
     try {
@@ -32,8 +32,12 @@ export default component$(() => {
     useVisibleTask$(() => {
         const stored = localStorage.getItem('tsukino_user');
         if (stored) {
-            const user = JSON.parse(stored);
-            currentUserId.value = user.id;
+            try {
+                const user = JSON.parse(stored);
+                currentUserId.value = user.id;
+            } catch {
+                // ignore invalid json
+            }
         }
     });
 
@@ -88,9 +92,11 @@ export default component$(() => {
                                     <div class="w-24 h-24 rounded-full bg-accent/20 flex items-center justify-center overflow-hidden">
                                         {data.user.avatar ? (
                                             <img
-                                                src={data.user.avatar}
-                                                alt={data.user.username}
+                                                src={data.user.avatar as string}
+                                                alt={data.user.username as string}
                                                 class="w-full h-full object-cover"
+                                                width={96}
+                                                height={96}
                                             />
                                         ) : (
                                             <IconUser class="w-12 h-12 text-accent" />
@@ -100,20 +106,20 @@ export default component$(() => {
                                     {/* Info */}
                                     <div class="flex-1 text-center sm:text-left">
                                         <h1 class="text-2xl font-bold text-text mb-2">
-                                            {data.user.username}
+                                            {data.user.username as string}
                                         </h1>
                                         <div class="flex flex-wrap justify-center sm:justify-start gap-4 text-text-muted text-sm">
                                             <span class="flex items-center gap-1">
                                                 <IconUsers class="w-4 h-4" />
-                                                {data.followers} followers
+                                                {data.followers.toString()} followers
                                             </span>
                                             <span class="flex items-center gap-1">
                                                 <IconUsers class="w-4 h-4" />
-                                                {data.following} following
+                                                {data.following.toString()} following
                                             </span>
                                             <span class="flex items-center gap-1">
                                                 <IconBook class="w-4 h-4" />
-                                                {data.readingList.length} in library
+                                                {data.readingList.length.toString()} in library
                                             </span>
                                         </div>
                                     </div>
@@ -122,8 +128,8 @@ export default component$(() => {
                                     {currentUserId.value && currentUserId.value !== data.user.id && (
                                         <button
                                             class={`px-6 py-2 rounded-lg font-medium transition-colors ${isFollowing.value
-                                                    ? 'bg-bg-elevated text-text-muted hover:bg-red-500/20 hover:text-red-400'
-                                                    : 'bg-accent text-white hover:bg-accent-hover'
+                                                ? 'bg-bg-elevated text-text-muted hover:bg-red-500/20 hover:text-red-400'
+                                                : 'bg-accent text-white hover:bg-accent-hover'
                                                 }`}
                                             onClick$={handleFollow}
                                         >
@@ -159,6 +165,8 @@ export default component$(() => {
                                                             alt={item.manga_title}
                                                             class="w-full h-full object-cover"
                                                             loading="lazy"
+                                                            width={150}
+                                                            height={200}
                                                         />
                                                     ) : (
                                                         <div class="w-full h-full flex items-center justify-center">

@@ -1,6 +1,6 @@
 // Comments Component - Real database-backed comment system for manga pages
-import { component$, useSignal, useVisibleTask$, $ } from '@builder.io/qwik';
-import { IconThumbUp, IconThumbDown, IconReply, IconMessage, IconChevronDown, IconUser, IconEdit, IconTrash, IconSend } from './Icons';
+import { component$, useSignal, useVisibleTask$, $, type PropFunction } from '@builder.io/qwik';
+import { IconThumbUp, IconEdit, IconTrash, IconSend } from './Icons';
 
 interface Comment {
     id: number;
@@ -95,7 +95,9 @@ export const Comments = component$<CommentsProps>(({ mangaId, chapterId }) => {
                         currentUserId.value = user.id;
                         currentUsername.value = user.username || user.name || 'Anonymous';
                     }
-                } catch { }
+                } catch {
+                    // ignore invalid json
+                }
             }
         }
 
@@ -211,7 +213,7 @@ const CommentForm = component$<{
     userId: string;
     username: string;
     parentId?: number;
-    onSubmit$?: () => void
+    onSubmit$?: PropFunction<() => void>
 }>(({ mangaId, chapterId, userId, username, parentId, onSubmit$ }) => {
     const content = useSignal('');
     const isSubmitting = useSignal(false);
@@ -227,7 +229,7 @@ const CommentForm = component$<{
             });
             if (res.ok) {
                 content.value = '';
-                onSubmit$?.();
+                if (onSubmit$) await onSubmit$();
             }
         } finally {
             isSubmitting.value = false;
@@ -265,7 +267,7 @@ const CommentCard = component$<{
     comment: Comment;
     mangaId: string;
     currentUserId: string;
-    onRefresh$?: () => void;
+    onRefresh$?: PropFunction<() => void>;
     showChapterTag?: boolean;
 }>(({ comment, mangaId, currentUserId, onRefresh$, showChapterTag }) => {
     const showReply = useSignal(false);
@@ -341,9 +343,9 @@ const CommentCard = component$<{
                                 userId={currentUserId}
                                 username={getUsername()}
                                 parentId={comment.id}
-                                onSubmit$={() => {
+                                onSubmit$={async () => {
                                     showReply.value = false;
-                                    onRefresh$?.();
+                                    if (onRefresh$) await onRefresh$();
                                 }}
                             />
                         </div>

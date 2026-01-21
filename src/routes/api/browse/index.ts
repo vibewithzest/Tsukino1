@@ -25,7 +25,7 @@ export const onGet: RequestHandler = async ({ json, url }) => {
             data: results,
             filters: { sort, page, limit, type, genre, status },
         });
-    } catch (error) {
+    } catch {
         json(500, { success: false, error: 'Failed to browse manga' });
     }
 };

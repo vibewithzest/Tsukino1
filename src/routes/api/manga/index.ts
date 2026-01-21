@@ -19,7 +19,7 @@ export const onGet: RequestHandler = async ({ json, url }) => {
         }
 
         json(200, { success: true, data: results });
-    } catch (error) {
+    } catch {
         json(500, { success: false, error: 'Failed to fetch manga' });
     }
 };
